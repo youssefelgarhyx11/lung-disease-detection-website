@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lung Disease Detection System</title>
+    <link rel="icon" href="static/2721072.png" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+    <div class="flex h-screen">
+        <div class="bg-gradient-to-br from-indigo-900 to-blue-900 w-20 flex flex-col items-center justify-between py-6 shadow-lg">
+            <nav class="flex flex-col space-y-6">
+                <a href="#home" class="text-blue-300 hover:text-white transition-colors duration-300">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">Home</path>
+                    </svg>
+                    <span class="block text-xs mt-1 text-blue-300 hover:text-white transition-colors duration-300">Home</span>
+                </a>
+                <a href="#avoid-lung-diseases" class="text-blue-300 hover:text-white transition-colors duration-300">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    <span class="block text-xs mt-1 text-blue-300 hover:text-white transition-colors duration-300">Avoid<br>Lung<br>Diseases</span>
+                </a>
+                <a href="#breathing-exercises" class="text-blue-300 hover:text-white transition-colors duration-300">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M12 8V12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M12 16H12.01" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="block text-xs mt-1 text-blue-300 hover:text-white transition-colors duration-300">Breathing<br>Exercise</span>
+                  </a>
+                <a href="#lung-detection" class="text-blue-300 hover:text-white transition-colors duration-300">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                    </svg>
+                    <span class="block text-xs mt-1 text-blue-300 hover:text-white transition-colors duration-300">Lung<br>Detection</span>
+
+                </a>
+            </nav>
+
+        </div>
+
+        <div class="flex-1 overflow-y-auto">
+            <section id="home" class="h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-900 to-blue-900">
+                <div id="lungVisualization" class="w-full max-w-3xl h-96 relative mb-8 flex justify-center items-center">
+                    <svg class="w-3/4 h-full pulse-animation glow" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M345.6,102.4c-11.546,0-21.623,4.745-28.373,13.363c-14.046,17.946-7.629,43.921-1.417,69.043 c0.486,1.971,1.05,4.275,1.604,6.579C299.682,187.767,268.8,174.797,268.8,128V38.4c0-7.074-5.726-12.8-12.8-12.8 c-7.074,0-12.8,5.726-12.8,12.8V128c0,46.814-30.908,59.776-48.606,63.386c0.546-2.313,1.109-4.617,1.596-6.579 c6.212-25.122,12.629-51.098-1.417-69.043c-6.75-8.619-16.828-13.363-28.373-13.363C131.166,102.4,0,160.017,0,332.8 c0,80.947,3.917,153.6,51.2,153.6c18.458,0,30.916-7.851,40.926-14.148c10.155-6.4,18.176-11.452,35.874-11.452 c89.6,0,89.6-51.61,89.6-204.8c0-18.202-3.396-31.411-9.924-41.557c17.536-5.205,36.224-16.606,48.324-36.881 c12.1,20.275,30.788,31.676,48.324,36.881c-6.528,10.146-9.924,23.356-9.924,41.557c0,153.19,0,204.8,89.6,204.8 c17.698,0,25.719,5.052,35.874,11.452c10.01,6.298,22.468,14.148,40.926,14.148c47.283,0,51.2-72.653,51.2-153.6 C512,160.017,380.834,102.4,345.6,102.4z" 
+                        stroke="url(#gradient)" stroke-width="4" fill="url(#lungGradient)"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+                            </linearGradient>
+                            <radialGradient id="lungGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                                <stop offset="0%" style="stop-color:rgba(79, 70, 229, 0.2);stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:rgba(124, 58, 237, 0.1);stop-opacity:1" />
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Lung Disease Detection System</h1>
+                <h1 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">By Yousef Ahmed</h1>
+
+            </section>
+
+            <section id="avoid-lung-diseases" class="h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-900 to-blue-900">
+                <div class="w-full max-w-3xl bg-gradient-to-br from-indigo-900 to-blue-900 rounded-3xl p-8 shadow-2xl">
+                    <h2 class="text-3xl font-bold mb-6 text-center text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">How to Avoid Lung Diseases</h2>
+                    <ul class="list-disc pl-6 space-y-4 text-blue-200 text-lg">
+                        <li>Avoid smoking or exposure to secondhand smoke. Smoking is a leading cause of lung diseases, including lung cancer and chronic obstructive pulmonary disease (COPD).</li>
+                        <li>Wear masks in polluted or dusty environments to reduce exposure to harmful particles that can damage the lungs.</li>
+                        <li>Regular exercise helps keep your lungs strong and increases lung capacity. Aim for at least 30 minutes of moderate activity most days of the week.</li>
+                        <li>Get vaccinated against flu and pneumonia, as respiratory infections can worsen lung conditions or cause serious damage.</li>
+                        <li>Maintain good indoor air quality by keeping your living spaces ventilated and avoiding the use of harsh chemicals.</li>
+                        <li>Schedule regular checkups with a healthcare provider, especially if you experience persistent coughing, shortness of breath, or other respiratory issues.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="breathing-exercises" class="h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-900 to-blue-900">
+                <div class="w-full max-w-3xl bg-gradient-to-br from-blue-900 to-indigo-900 rounded-3xl p-8 shadow-2xl text-center">
+                    <h2 class="text-3xl font-bold mb-6 text-center text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Interactive Breathing Exercise</h2>
+                    <p class="text-lg text-blue-300 mb-6">Customize your breathing pattern and follow along with the guided exercise. Breathe in as the circle expands, hold, then exhale as it contracts.</p>
+
+                    <div class="mb-6">
+                        <label for="patternSelect" class="block text-blue-200 mb-2">Choose a Breathing Pattern:</label>
+                        <select id="patternSelect" class="bg-indigo-600 text-white p-3 rounded-lg mb-4">
+                            <option value="4-4-4">Equal Breathing (4-4-4)</option>
+                            <option value="4-7-8">4-7-8 Breathing</option>
+                            <option value="3-5-5">Calming Breathing (3-5-5)</option>
+                            <option value="5-5-5">Deep Breathing (5-5-5)</option>
+                        </select>
+
+                        <label for="cycleLength" class="block text-blue-200 mb-2">Breathing Cycle Length (in seconds):</label>
+                        <input type="number" id="cycleLength" min="3" max="10" value="4" class="bg-indigo-600 text-white p-3 rounded-lg w-20 mb-4">
+
+                        <label for="targetCycles" class="block text-blue-200 mb-2">Set Target Cycles:</label>
+                        <input type="number" id="targetCycles" min="1" value="5" class="bg-indigo-600 text-white p-3 rounded-lg w-20">
+                    </div>
+
+                    <div id="breathingAnimation" class="relative mx-auto w-48 h-48 mb-6">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full transform scale-50 opacity-0" id="breathingCircle"></div>
+                    </div>
+
+                    <button id="startBreathingExercise" class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold py-3 px-4 rounded-xl transition duration-300 transform hover:scale-105 text-xl shadow-lg mb-4">
+                        Start Breathing Exercise
+                    </button>
+
+                    <div id="breathingInstructions" class="hidden text-xl text-indigo-200 mb-4">
+                        <p class="mb-2" id="breatheIn">Inhale slowly...</p>
+                        <p class="mb-2 hidden" id="holdBreath">Hold your breath...</p>
+                        <p class="mb-2 hidden" id="breatheOut">Exhale slowly...</p>
+                    </div>
+
+                    <div class="w-full bg-blue-200 rounded-full h-2 mb-4">
+                        <div id="progressBar" class="bg-purple-500 h-2 rounded-full" style="width: 0;"></div>
+                    </div>
+
+                    <div id="cycleProgress" class="text-indigo-200 text-lg">
+                        <p>Completed Cycles: <span id="completedCycles">0</span>/<span id="targetCycleCount">5</span></p>
+                    </div>
+                </div>
+
+                <button id="stopBreathingExercise" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl transition duration-300 transform hover:scale-105 text-xl shadow-lg mb-4 hidden">
+                    Stop Breathing Exercise
+                </button>
+
+                <div id="completionMessage" class="hidden text-green-500 text-xl font-bold mt-4">
+                    Breathing exercise complete! Well done!
+                </div>
+            </section>
+
+            <section id="lung-detection" class="h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-900 to-blue-900">
+                <div class="w-full max-w-3xl bg-gradient-to-br from-indigo-900 to-blue-900 rounded-3xl p-8 shadow-2xl">
+                    <h2 class="text-3xl font-bold mb-6 text-center text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Upload Chest X-ray</h2>
+                    <form id="uploadForm" class="space-y-6" action="/prediction" method="POST" enctype="multipart/form-data">
+                        <div class="flex items-center justify-center w-full">
+                            <label for="imageUpload" class="flex flex-col items-center justify-center w-full h-48 border-2 border-blue-300 border-dashed rounded-2xl cursor-pointer bg-indigo-800 hover:bg-indigo-700 transition duration-300 group">
+                                <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                    <svg class="w-12 h-12 mb-4 text-blue-400 group-hover:text-blue-300 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                    </svg>
+                                    <p class="mb-2 text-xl text-blue-300 group-hover:text-blue-200 transition-colors duration-300"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                                    <p class="text-sm text-blue-300 group-hover:text-blue-200 transition-colors duration-300">High-resolution chest X-ray images (PNG, JPG, JPEG)</p>
+                                </div>
+                                <input id="imageUpload" type="file" class="hidden" accept="image/*" required />
+                            </label>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3 px-4 rounded-xl transition duration-300 transform hover:scale-105 text-xl shadow-lg">
+                            Analyze Lung Condition
+                        </button>
+                    </form>
+                </div>
+
+                <div id="result" class="mt-8 text-center hidden w-full max-w-3xl bg-gradient-to-br from-green-900 to-emerald-900 rounded-3xl p-8 shadow-2xl">
+                    <h2 class="text-3xl font-semibold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-500">Detection Result:</h2>
+                    <p id="resultText" class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-500"></p>
+                </div>
+
+                <div id="loading" class="mt-8 text-center hidden">
+                    <div class="inline-block animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500"></div>
+                    <p class="mt-4 text-2xl">Analyzing lung condition with AI...</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="bg-gradient-to-r from-indigo-900 to-blue-900 py-4 text-center">
+        <p class="text-blue-200">© 2024 Advanced Lung Disease Detection System By Yousef Ahmed. For educational purposes only. Always consult healthcare professionals for medical advice.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

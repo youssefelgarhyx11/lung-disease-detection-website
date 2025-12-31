@@ -1,0 +1,4 @@
+0) new terminal
+1) cd E:\GP-PROJECT 
+2) venv\Scripts\activate 
+3)  python main.py
